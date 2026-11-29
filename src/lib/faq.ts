@@ -11,7 +11,7 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
   { question: "How do payouts work?", answer: "Once funded, you can request a payout anytime you have profits available. Payouts are processed within 24-48 hours via bank transfer, cryptocurrency, or other supported methods." },
   { question: "What are the drawdown rules?", answer: "Daily drawdown is 5% of your starting balance for the day. Overall drawdown is 10% from your initial balance. These limits reset as your account grows through trading profits." },
   { question: "Can I hold trades over the weekend?", answer: "Yes, you can hold trades over the weekend and during news events. We don't have restrictions on trading styles - scalping, swing trading, and holding positions overnight are all allowed." },
-  { question: "What happens if I fail the evaluation?", answer: "If you violate a rule, your evaluation ends. However, we offer a 14-day refund guarantee on all new purchases if you're not satisfied. You can also purchase a new challenge at a discounted reset price." },
+  { question: "What happens if I fail the evaluation?", answer: "If you violate a rule, your evaluation ends. You can also purchase a new challenge at a discounted reset price." },
 ];
 
 const FILLER_WORDS = new Set(["a", "an", "and", "are", "can", "do", "does", "for", "how", "i", "is", "it", "of", "the", "to", "what", "when", "with", "you"]);

@@ -50,7 +50,7 @@ export function CTASection() {
 
           {/* Trust Line */}
           <p className="text-xs sm:text-sm text-muted-foreground">
-            ✓ No recurring fees &nbsp;&nbsp; ✓ Instant access &nbsp;&nbsp; ✓ 14-day refund guarantee
+            ✓ No recurring fees &nbsp;&nbsp; ✓ Instant access
           </p>
         </div>
       </div>
