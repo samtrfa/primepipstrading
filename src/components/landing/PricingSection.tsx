@@ -194,7 +194,7 @@ export function PricingSection() {
                   className="w-full text-sm sm:text-base py-2 sm:py-2.5"
                   onClick={handlePurchase}
                 >
-                  Purchases Paused
+                  Get Started
                 </Button>
               </CardContent>
             </Card>
