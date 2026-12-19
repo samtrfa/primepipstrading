@@ -296,6 +296,13 @@ const normalizeSnapshot = (data: Partial<Snapshot>): Snapshot => ({
 
 const money = (value: number) =>
   `${value < 0 ? "-" : ""}$${Math.abs(value).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+const moneyNgn = (value: number) =>
+  new Intl.NumberFormat(undefined, {
+    style: "currency",
+    currency: "NGN",
+    currencyDisplay: "narrowSymbol",
+    maximumFractionDigits: 0,
+  }).format(value);
 const price = (value: number | null | undefined) =>
   value === null || value === undefined
     ? "-"
@@ -323,6 +330,7 @@ export default function Admin({ section }: { section?: AdminSection }) {
   const [accountVisitChanges, setAccountVisitChanges] = useState<{
     added: number;
     removed: number;
+    addedPurchaseAmountNgn: number;
   } | null>(null);
   const [accountVisitTrackingError, setAccountVisitTrackingError] = useState("");
   const accountVisitInitialized = useRef(false);
@@ -425,9 +433,10 @@ export default function Admin({ section }: { section?: AdminSection }) {
       const snapshotData = normalizeSnapshot(data as Partial<Snapshot>);
       if (!section && !accountVisitInitialized.current) {
         accountVisitInitialized.current = true;
-        const activeAccountIds = snapshotData.accounts
-          .filter((account) => ["active", "funded"].includes(account.status))
-          .map((account) => account.id);
+        const activeAccounts = snapshotData.accounts.filter((account) =>
+          ["active", "funded"].includes(account.status),
+        );
+        const activeAccountIds = activeAccounts.map((account) => account.id);
         const storageKey = `primepipstrading:admin-active-accounts:${session.user.id}`;
         let previousAccountIds: string[] | null = null;
 
@@ -454,7 +463,11 @@ export default function Admin({ section }: { section?: AdminSection }) {
 
         if (previousAccountIds !== null) {
           setAccountVisitChanges(
-            getAccountVisitChanges(previousAccountIds, activeAccountIds),
+            getAccountVisitChanges(
+              previousAccountIds,
+              activeAccounts,
+              snapshotData.payments,
+            ),
           );
         }
         try {
@@ -1272,7 +1285,7 @@ export default function Admin({ section }: { section?: AdminSection }) {
       detail: accountVisitTrackingError
         ? `${purchasedAccounts.length} purchased accounts · ${accountVisitTrackingError}`
         : accountVisitChanges
-          ? `${purchasedAccounts.length} purchased accounts · ${accountVisitChanges.added} added · ${accountVisitChanges.removed} removed since last visit`
+          ? `${purchasedAccounts.length} purchased accounts · ${accountVisitChanges.added} added · new purchase value ${moneyNgn(accountVisitChanges.addedPurchaseAmountNgn)} · ${accountVisitChanges.removed} removed since last visit`
           : `${purchasedAccounts.length} purchased accounts · tracking starts from this visit`,
       icon: WalletCards,
     },
